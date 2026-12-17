@@ -1,0 +1,65 @@
+{
+  "name": "Shield Guard — Telegram Account Guard & Session Manager",
+  "description": "Standalone 24/7 Telegram Account Guard (<0.5s OTP & Intruder Blocker), Active Devices Manager, Multi-Country Login, Universal TData/Hex/Session/ZIP Manager, 2FA Control, 1-Tap Temp-Mail/Gmail Bot, and Live White-Label Branding.",
+  "keywords": ["telegram", "telethon", "aiogram", "session-manager", "account-guard", "white-label"],
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Telegram Bot Token from @BotFather",
+      "required": true
+    },
+    "ADMIN_ID": {
+      "description": "Your Telegram numeric User ID (admin panel & error reports)",
+      "required": true
+    },
+    "API_ID": {
+      "description": "Telegram API_ID (Default 2040)",
+      "value": "2040",
+      "required": false
+    },
+    "API_HASH": {
+      "description": "Telegram API_HASH",
+      "value": "b18441a1ff607e10a989891a5462e627",
+      "required": false
+    },
+    "MONGO_URI": {
+      "description": "MongoDB Atlas connection string (mongodb+srv://...) for persistent cloud storage",
+      "required": false
+    },
+    "ENCRYPTION_KEY": {
+      "description": "Unique secret key for AES-256 encryption at rest (do not change after first run)",
+      "value": "Change_This_Secret_Key_32_Chars_2026",
+      "required": false
+    },
+    "BOT_NAME": {
+      "description": "Display brand name (can also be edited live via /branding or /setbrand)",
+      "value": "Shield Guard",
+      "required": false
+    },
+    "DEFAULT_PREDEFINED_2FA": {
+      "description": "Default 1-Tap & 24h Lockdown 2FA password",
+      "value": "ShieldGuard@2026",
+      "required": false
+    },
+    "PUBLIC_VAULT_MODE": {
+      "description": "Set true so each user gets their own isolated vault, or false for Admin-only use",
+      "value": "true",
+      "required": false
+    },
+    "BUTTON_COLORS_ENABLED": {
+      "description": "Enable native coloured Telegram inline buttons (can also be toggled via /admin)",
+      "value": "true",
+      "required": false
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}

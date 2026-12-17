@@ -1,0 +1,19 @@
+[Unit]
+Description=Shield Guard Telegram Account Guard Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Create a dedicated non-root user first: sudo useradd -r -m -s /bin/bash shieldguard
+User=shieldguard
+Group=shieldguard
+WorkingDirectory=/home/shieldguard/shield-guard-bot
+ExecStart=/home/shieldguard/shield-guard-bot/.venv/bin/python /home/shieldguard/shield-guard-bot/main.py
+Restart=always
+RestartSec=5
+UMask=0077
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
